@@ -1,6 +1,26 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onBeforeUnmount, onMounted, ref, watch } from "vue";
 import Loading from "./components/loading.vue";
+import posterUrl from "@/assets/poster.webp";
+import { routeLoading } from "@/router";
+
+const showRouteLoading = ref(false);
+let loadingTimer: number | undefined;
+
+watch(routeLoading, (loading) => {
+  window.clearTimeout(loadingTimer);
+  if (loading) {
+    loadingTimer = window.setTimeout(() => {
+      showRouteLoading.value = true;
+    }, 100);
+  } else {
+    showRouteLoading.value = false;
+  }
+});
+
+onBeforeUnmount(() => {
+  window.clearTimeout(loadingTimer);
+});
 
 const stars = ref<number | null>(null);
 const forks = ref<number | null>(null);
@@ -34,6 +54,11 @@ onMounted(() => {
 
 <template>
   <UApp>
+    <Transition name="loading-bar">
+      <div v-if="showRouteLoading" class="fixed top-0 inset-x-0 z-50">
+        <UProgress :model-value="null" size="sm" color="primary" />
+      </div>
+    </Transition>
     <main class="min-h-screen px-5 pt-12 pb-16 bg-ns-bg text-ns-text transition-colors duration-300">
       <section class="w-[min(980px,100%)] mx-auto mb-[1.3rem] flex justify-between gap-4 items-start max-[860px]:flex-col">
         <div>
@@ -87,6 +112,26 @@ onMounted(() => {
           </template>
         </RouterView>
       </div>
+
+      <section class="w-[min(980px,100%)] mx-auto mt-10">
+        <UAlert
+          icon="i-lucide-info"
+          variant="subtle"
+          color="info"
+          title="建议师傅们错峰跑步"
+        >
+          <template #description>
+            <p class="m-0 mb-3 font-dm-sans">
+              浙大体艺并发较大时会爆炸，体现为<code>code=500服务器内部错误</code>，在晚间尤其明显，建议大家考虑上午/中午跑步，以免浙大体艺耽误您的打卡。
+            </p>
+            <img
+              :src="posterUrl"
+              alt="NeverRun poster"
+              class="block w-full max-w-[300px] mx-auto rounded-xl shadow-lg"
+            />
+          </template>
+        </UAlert>
+      </section>
     </main>
   </UApp>
 </template>
@@ -99,6 +144,16 @@ onMounted(() => {
 
 .fade-enter-from,
 .fade-leave-to {
+  opacity: 0;
+}
+
+.loading-bar-enter-active,
+.loading-bar-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.loading-bar-enter-from,
+.loading-bar-leave-to {
   opacity: 0;
 }
 </style>

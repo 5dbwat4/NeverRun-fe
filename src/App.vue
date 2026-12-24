@@ -117,6 +117,21 @@ onMounted(() => {
         <UAlert
           icon="i-lucide-info"
           variant="subtle"
+          color="warning"
+          title="严正声明"
+        >
+          <template #description>
+            <p class="m-0 mb-3 font-dm-sans">
+              本项目不具有任何真实体育打卡的能力，任何使用此项目后“浙大体艺”平台上打卡次数变化的情况均与本项目无因果性且无关。如果您认为自己没有跑步但“浙大体艺”平台上打卡次数异常增加，则可能系由“浙大体艺”平台bug导致，也可能是您在对应时间曾真实参加课外锻炼长跑但您忘记了。本项目不具备虚拟定位能力，亦不会以任何形式运行“浙大体艺”应用，亦不存在任何“刷机”行为。
+            </p>
+          </template>
+        </UAlert>
+      </section>
+
+      <section class="w-[min(980px,100%)] mx-auto mt-10">
+        <UAlert
+          icon="i-lucide-info"
+          variant="subtle"
           color="info"
           title="建议师傅们错峰跑步"
         >
@@ -126,7 +141,7 @@ onMounted(() => {
             </p>
             <img
               :src="posterUrl"
-              alt="NeverRun poster"
+              alt="meme"
               class="block w-full max-w-[300px] mx-auto rounded-xl shadow-lg"
             />
           </template>
